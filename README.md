@@ -1,2 +1,39 @@
-# transplanter
-A website that assigns donor organs to transplant recipients written in TBD. Made for CMPSC 463 project 2.
+# Project 2, Algorithm Solution to some Healthcare related issue
+
+## Rough Idea
+
+A system that will allow hospital admins to input the weights of criteria when prioritizing organ recipients.
+The system would then use an algorithm to turn the criteria weights into a prioritized list of potential recipients.
+
+## Possible Criteria
+
+- Recipient Age: this may determine the likely hood of successful transplant (too young or too old may have issues).
+- Recipient Life Expectancy without transplant: is the organ needed?
+- Expected Donor Organ Life: will this organ live another 60 years with the recipient or 5.
+- Recipient's support network: does the recipient have people who can help during recovery?
+- Time on waitlist: how long has this recipient been waiting for an organ?
+
+## Project Questions
+
+- Should we track by organ, or assume entire system is for one organ?
+- Should we worry about donor-recipient matching blood types and different markers?
+- Do we want the scope to be a hospital or a hospital network?
+- How should weight be quantized? Percentage? I'm thinking just some arbitrary decimal point value.
+  - This allows for new criteria to be added without rebalancing existing numbers.
+  - We'd basically be calculating percentage on the backend.
+    - Example:
+      - Criteria1 | Recipient Age | 4.0
+      - Criteria2 | Recipient Need | 10.0
+      - Criteria3 | Recipient Support | 8.0
+    - The problem I see with this is admins not having a benchmark to start with, Why is Age 4.0?
+      - But I also think this is the beauty of this approach: it doesn't matter age is 4.0
+        it just matters that Need is 2.5x age and Support is 2x age.
+
+## Assumptions
+
+- Frontend allows users to input recipient data
+- Frontend allows admin users to manage criteria and weights
+- Frontend allows users to request a list (maybe specify organ and biological markers pending Questions 1+2)
+- Frontend allows users to investigate each row of the list to see the different criteria for a given recipient.
+- Backend will store recipient data and criteria data.
+- Backend will run some weighted sorting algorithm on the recipient list using the criteria data.
