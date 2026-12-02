@@ -7,7 +7,7 @@ The system would then use an algorithm to turn the criteria weights into a prior
 
 ## Possible Criteria
 
-- Recipient Age: this may determine the likely hood of successful transplant (too young or too old may have issues).
+- Recipient Age: this may determine the likelihood of successful transplant (too young or too old may have issues).
 - Recipient Life Expectancy without transplant: is the organ needed?
 - Expected Donor Organ Life: will this organ live another 60 years with the recipient or 5.
 - Recipient's support network: does the recipient have people who can help during recovery?
