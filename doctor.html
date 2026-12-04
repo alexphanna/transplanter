@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>Transplanter</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <div id="header">
+            <h1>Transplanter</h1>
+            <div id="header-buttons">
+                <a href="admin.html"><h2>Admin</h2></a>
+                <a href="doctor.html"><h2>Doctor</h2></a>
+            </div>
+        </div>
+        <div id="content">
+            <h2>Criteria Weight Configuration</h2>
+            <!-- Rows will be added dynamically -->
+            <div class="weightContainer row">
+                <label for="ageInput">Age</label>
+                <div class="weightInput row">
+                    <input type="range" id="ageInput" name="ageInput" min="0" max="10" />
+                    <p id="ageValue">5</p>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

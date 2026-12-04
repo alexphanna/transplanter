@@ -1,0 +1,38 @@
+* {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+.row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+.weightContainer {
+    width: 25%;
+    justify-content: space-between;
+    padding: 10px 0px;
+}
+.weightInput * {
+    margin: 10px;
+}
+#header {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    background-color: #e0e0e0;
+    padding: 20px;
+    text-align: center;
+}
+#header-buttons {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+#header-buttons * {
+    margin: 0 10px;
+}
+#content {
+    padding: 20px;
+}
