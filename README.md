@@ -37,3 +37,17 @@ The system would then use an algorithm to turn the criteria weights into a prior
 - Frontend allows users to investigate each row of the list to see the different criteria for a given recipient.
 - Backend will store recipient data and criteria data.
 - Backend will run some weighted sorting algorithm on the recipient list using the criteria data.
+
+## Modularity
+
+- We should assume that we're going to be building this for multiple different hospitals that may have
+  different ways of doing things. How do we best accommodate their difference in metrics?
+- We can build a modular system for metrics allowing administrators to perform operations on data
+  to achieve their acquired metrics.
+  - For example: Life Expectancy, Hospital1 = [100-age] ,Hospital2 = [110=age]
+  - This allows 2 hospitals to calculate this metric 2 different ways from patient data.
+- Alternatively we can just require them to use metrics already provided on patient data
+  and assume patient data is structured the same way across all hospitals (the easiest implementation).
+- Obvious tradeoffs are More Modular = Harder, Less Modular = Easier.
+  - What's required for the project? Less Modular, extra time can be spent making it more modular.
+  - We will be writing a very similar algorithm to a weighted scheduler (little bit different).
