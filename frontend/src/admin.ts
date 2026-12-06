@@ -3,7 +3,6 @@ import type { Criteria } from "./types";
 
 const BACKEND_URL: string = "http://localhost:8000";
 
-
 // generate criteria based on api response
 const response = await axios.get<[Criteria]>(`${BACKEND_URL}/criteria`);
 
@@ -49,11 +48,30 @@ for (const criterion of response.data) {
   weightContainer.appendChild(weightInput);
 
   // add update event listener to input range
-  input.addEventListener("input", () => {
+  input.addEventListener("input", async () => {
     valueDisplay.textContent = input.value;
 
     // send updated weight to backend
     // TODO: Implement the API endpoint to update the weight in the backend
+    /*
+      @app.put("/criteria/{metric}", tags=["admin"])
+      def update_criterion(metric: MetricKey, criterion: CriterionIn) -> Criterion:
+          with database.connect() as db:
+              return database.update_criterion(db, metric, criterion)
+    */
+    try {
+      await axios.put(`${BACKEND_URL}/criteria/${criterion.metric}`, {
+        enabled: criterion.enabled,
+        metric: criterion.metric,
+        name: criterion.name,
+        ten_at: criterion.ten_at,
+        unit: criterion.unit,
+        weight: parseFloat(input.value),
+        zero_at: criterion.zero_at,
+      });
+    } catch (error) {
+      console.error("Error updating criterion weight:", error);
+    }
   });
 
   document.getElementById("content")!.appendChild(weightContainer);

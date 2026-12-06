@@ -13,6 +13,10 @@ if (form) {
     var radioButtonContainer = document.createElement("div");
     radioButtonContainer.classList.add("radioButtonContainer");
 
+    var organLabel = document.createElement("h3");
+    organLabel.textContent = "Organ:";
+    form.appendChild(organLabel);
+
     for (const organ of ["heart", "liver", "kidney", "lung", "pancreas"] as Organ[]) {
         const row = document.createElement("div");
         row.classList.add("row");
@@ -41,6 +45,10 @@ if (form) {
 
     radioButtonContainer = document.createElement("div");
     radioButtonContainer.classList.add("radioButtonContainer");
+
+    var bloodTypeLabel = document.createElement("h3");
+    bloodTypeLabel.textContent = "Blood Type:";
+    form.appendChild(bloodTypeLabel);
 
     for (const bloodType of ["A", "B", "AB", "O"] as BloodType[]) {
         const row = document.createElement("div");
@@ -74,7 +82,7 @@ function updatePotentialPatients(organ: Organ = "heart", bloodType: BloodType = 
     const potentialPatientsContainer = document.getElementById("potentialPatientsContainer");
     if (potentialPatientsContainer) {
         potentialPatientsContainer.innerHTML = ""; // clear previous content
-        potentialPatientsContainer.appendChild(document.createElement("h2")).textContent = "Potential Transplant Candidates";
+        potentialPatientsContainer.appendChild(document.createElement("h2")).textContent = "Ranked Patients";
         axios.get<RankedPatient[]>(`${BACKEND_URL}/rankings`, {
             params: {
                 organ: organ,
@@ -84,6 +92,7 @@ function updatePotentialPatients(organ: Organ = "heart", bloodType: BloodType = 
         }).then(response => {
             const table = document.createElement("table");
             const headerRow = document.createElement("tr");
+            headerRow.appendChild(document.createElement("th")).textContent = "rank";
             for (const key of Object.keys(response.data[0].patient)) {
                 const th = document.createElement("th");
                 th.textContent = key;
@@ -92,6 +101,7 @@ function updatePotentialPatients(organ: Organ = "heart", bloodType: BloodType = 
             table.appendChild(headerRow);
             for (const rankedPatient of response.data) {
                 const row = document.createElement("tr");
+                row.appendChild(document.createElement("td")).textContent = rankedPatient.rank.toString();
                 for (const value of Object.values(rankedPatient.patient)) {
                     const td = document.createElement("td");
                     td.textContent = value.toString();
