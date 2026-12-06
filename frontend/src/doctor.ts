@@ -1,6 +1,6 @@
 import axios from "axios";
-import type { Patient, RankedPatient, Organ, BloodType } from "./types";
-
+import type { RankedPatient, Organ, BloodType } from "./types";
+import { titleCase } from "./util";
 
 const BACKEND_URL: string = "http://localhost:8000";
 
@@ -13,11 +13,11 @@ if (form) {
     var radioButtonContainer = document.createElement("div");
     radioButtonContainer.classList.add("radioButtonContainer");
 
-    var organLabel = document.createElement("h3");
-    organLabel.textContent = "Organ:";
+    var organLabel = document.createElement("h2");
+    organLabel.textContent = "Organ";
     form.appendChild(organLabel);
 
-    for (const organ of ["heart", "liver", "kidney", "lung", "pancreas"] as Organ[]) {
+    for (const organ of ["heart", "liver", "kidney", "lung", "pancreas", "intestine"] as Organ[]) {
         const row = document.createElement("div");
         row.classList.add("row");
 
@@ -27,7 +27,7 @@ if (form) {
         input.value = organ;
 
         const label = document.createElement("label");
-        label.textContent = organ;
+        label.textContent = titleCase(organ);
 
         row.appendChild(input);
         row.appendChild(label);
@@ -46,8 +46,8 @@ if (form) {
     radioButtonContainer = document.createElement("div");
     radioButtonContainer.classList.add("radioButtonContainer");
 
-    var bloodTypeLabel = document.createElement("h3");
-    bloodTypeLabel.textContent = "Blood Type:";
+    var bloodTypeLabel = document.createElement("h2");
+    bloodTypeLabel.textContent = "Blood Type";
     form.appendChild(bloodTypeLabel);
 
     for (const bloodType of ["A", "B", "AB", "O"] as BloodType[]) {

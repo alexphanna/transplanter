@@ -30,6 +30,6 @@ export type RankedPatient = {
     breakdown: [number, number, number];
 };
 
-export type Organ = "heart" | "liver" | "kidney" | "lung" | "pancreas";
+export type Organ = "heart" | "liver" | "kidney" | "lung" | "pancreas" | "intestine";
 
 export type BloodType = "A" | "B" | "AB" | "O";

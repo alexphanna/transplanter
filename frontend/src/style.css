@@ -3,15 +3,22 @@
     padding: 0;
     font-family: Arial, sans-serif;
 }
+h2 {
+    margin-bottom: 20px;
+    color: #202020;
+}
 .row {
     display: flex;
     flex-direction: row;
     align-items: center;
 }
-.weightContainer {
+.weightContainer, .radioButtonContainer {
     width: 500px;
     justify-content: space-between;
-    padding: 10px 0px;
+    margin: 10px 0px;
+    padding: 10px;
+    background-color: #f2f2f2;
+    border-radius: 10px;
 }
 .weightValue {
     width: 30px;
@@ -48,7 +55,7 @@
     padding: 20px;
 }
 table, th, td {
-  border: 2px solid black;
+  border: 1px solid #202020;
   border-collapse: collapse;
 }
 th {
@@ -60,17 +67,17 @@ th, td {
 }
 
 .radioButtonContainer {
-    padding: 20px 0px;
+    margin: 20px 0px;
 }
 .radioButtonContainer .row {
     margin: 5px 0px;
 }
 
+/* input */
 input[type="radio"] {
     accent-color: #ff4040;
     margin: 0px 10px;
 }
 input[type="range"] {
     accent-color: #ff4040;
-
 }
