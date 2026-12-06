@@ -1,5 +1,24 @@
 # Project 2, Algorithm Solution to some Healthcare related issue
 
+## Usage
+1. Clone the repository
+```shell
+git clone https://github.com/alexphanna/transplanter
+```
+2. Start backend
+```shell
+cd backend
+# install dependencies here
+python -m uvicorn app.main:app --reload
+```
+3. Start frontend
+```shell
+cd ../frontend
+npm install
+npx vite
+```
+
+
 ## Rough Idea
 
 A system that will allow hospital admins to input the weights of criteria when prioritizing organ recipients.
