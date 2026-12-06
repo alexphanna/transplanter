@@ -1,16 +1,8 @@
 import axios from "axios";
+import type { Criteria } from "./types";
 
 const BACKEND_URL: string = "http://localhost:8000";
 
-type Criteria = {
-  enabled: boolean;
-  metric: string;
-  name: string;
-  ten_at: number;
-  unit: string;
-  weight: number;
-  zero_at: number;
-};
 
 // generate criteria based on api response
 const response = await axios.get<[Criteria]>(`${BACKEND_URL}/criteria`);

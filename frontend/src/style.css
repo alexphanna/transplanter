@@ -40,3 +40,21 @@
 #content {
     padding: 20px;
 }
+table, th, td {
+  border: 2px solid black;
+  border-collapse: collapse;
+}
+th {
+  background-color: #f2f2f2;
+}
+th, td {
+  padding: 10px;
+  text-align: left;
+}
+
+.radioButtonContainer {
+    padding: 20px 0px;
+}
+.radioButtonContainer .row {
+    margin: 5px 0px;
+}

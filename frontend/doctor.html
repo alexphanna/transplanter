@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/src/style.css" />
+    <title>frontend</title>
+  </head>
+  <body>
+        <div id="header">
+            <h1>Transplanter</h1>
+            <div id="header-buttons">
+                <a href="index.html"><h2>Admin</h2></a>
+                <a href="doctor.html"><h2>Doctor</h2></a>
+            </div>
+        </div>
+        <div id="content" class="row" style="justify-content: space-between; align-items: flex-start;">
+          <div id="form">
+            <h2>Enter Information:</h2>
+          </div>
+          <div id="potentialPatientsContainer">
+            <!-- Potential patients will be displayed here -->
+          </div>
+        </div>
+    <script type="module" src="/src/doctor.ts"></script>
+  </body>
+</html>
