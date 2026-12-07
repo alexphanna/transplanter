@@ -1,5 +1,7 @@
 # Transplanter: Ranking Organ Transplant Recipients
 
+[Demo Video](https://psu.mediaspace.kaltura.com/media/t/1_jeibixa5)
+
 ## 1. Description of the Project
 
 When a donor organ becomes available, a hospital has to decide which waiting patient gets it. Transplanter is a web app that helps make that decision in a clear and repeatable way.
@@ -60,13 +62,13 @@ transplanter/
 
 **Criteria** (set by admins). There are five; each can be turned on or off and given a weight:
 
-| Criterion | Comes from | Better when |
-|---|---|---|
-| Need for transplant | months they can last without one | lower |
-| Support network | 0-10 rating | higher |
-| Life expectancy | years expected with a transplant | higher |
-| Time on waitlist | days since listed | higher |
-| Distance from healthy BMI | how far BMI is outside 18.5-25 | lower |
+| Criterion                 | Comes from                       | Better when |
+| ------------------------- | -------------------------------- | ----------- |
+| Need for transplant       | months they can last without one | lower       |
+| Support network           | 0-10 rating                      | higher      |
+| Life expectancy           | years expected with a transplant | higher      |
+| Time on waitlist          | days since listed                | higher      |
+| Distance from healthy BMI | how far BMI is outside 18.5-25   | lower       |
 
 Age, height and weight aren't criteria on their own, because none of them is simply "better" in one direction. BMI combines height and weight, and we measure its distance from the healthy range so it does have one direction.
 
@@ -75,11 +77,13 @@ Age, height and weight aren't criteria on their own, because none of them is sim
 ### Problem definition
 
 **Input:**
+
 - A list of patients, each with the data above.
 - A list of criteria, each with `enabled`, `weight`, `zero_at` and `ten_at`.
 - The organ that came in, and the donor's blood type.
 
 **Output:**
+
 - An ordered list of the patients who can receive the organ, from highest priority to lowest.
 - For each patient: rank, transplant value, and a breakdown showing each criterion's score and how much it added or took away.
 
@@ -121,18 +125,18 @@ The value is between -10 and +10. Positive means the patient beats the average o
 
 Let n be the number of patients and c the number of criteria.
 
-| Step | Time |
-|---|---|
-| Filter | O(n) |
-| Normalize | O(n * c) |
-| Head to head | O(n^2 * c), with n(n-1)/2 pairs and c criteria each |
-| Transplant value | O(n * c) |
-| Sort | O(n log n) |
-| **Total** | **O(n^2 * c)** |
+| Step             | Time                                                 |
+| ---------------- | ---------------------------------------------------- |
+| Filter           | O(n)                                                 |
+| Normalize        | O(n \* c)                                            |
+| Head to head     | O(n^2 \* c), with n(n-1)/2 pairs and c criteria each |
+| Transplant value | O(n \* c)                                            |
+| Sort             | O(n log n)                                           |
+| **Total**        | **O(n^2 \* c)**                                      |
 
-Extra memory is O(n * c) for the scores and totals. We don't store the full n x n grid, only each patient's running totals.
+Extra memory is O(n \* c) for the scores and totals. We don't store the full n x n grid, only each patient's running totals.
 
-**A useful fact.** Let S be a patient's weighted score sum. A patient's head-to-head total is `n * S - (sum of everyone's S)`, and that last part is the same for every patient. So head to head always gives the same order as simply sorting by S, which only takes O(n * c + n log n). The head-to-head version costs more time, but the result explains itself: each number means "how far ahead of the other patients this person is". We confirm the two orders match in section 5.
+**A useful fact.** Let S be a patient's weighted score sum. A patient's head-to-head total is `n * S - (sum of everyone's S)`, and that last part is the same for every patient. So head to head always gives the same order as simply sorting by S, which only takes O(n \* c + n log n). The head-to-head version costs more time, but the result explains itself: each number means "how far ahead of the other patients this person is". We confirm the two orders match in section 5.
 
 ## 5. Verification of Algorithms
 
@@ -140,50 +144,53 @@ Extra memory is O(n * c) for the scores and totals. We don't store the full n x 
 
 **Example 1: normalize (life expectancy, `zero_at` = 1, `ten_at` = 60).** Each score from 1 to 9 covers 59 / 9 = about 6.56 years.
 
-| Years | steps = (years - 1) * 9 / 59 | Score |
-|---|---|---|
-| 0 | -0.15 | 0 |
-| 1 | 0 | 1 |
-| 7.5 | 0.99 | 1 |
-| 7.6 | 1.007 | 2 |
-| 30 | 4.42 | 5 |
-| 59.9 | 8.98 | 9 |
-| 60 | 9 | 10 |
+| Years | steps = (years - 1) \* 9 / 59 | Score |
+| ----- | ----------------------------- | ----- |
+| 0     | -0.15                         | 0     |
+| 1     | 0                             | 1     |
+| 7.5   | 0.99                          | 1     |
+| 7.6   | 1.007                         | 2     |
+| 30    | 4.42                          | 5     |
+| 59.9  | 8.98                          | 9     |
+| 60    | 9                             | 10    |
 
-**Example 2: normalize when lower is better (need, `zero_at` = 60 months, `ten_at` = 1 month).** 30 months gives steps = (30 - 60) * 9 / (1 - 60) = 4.58, so the score is 5. 6 months gives steps = 8.24, so the score is 9.
+**Example 2: normalize when lower is better (need, `zero_at` = 60 months, `ten_at` = 1 month).** 30 months gives steps = (30 - 60) \* 9 / (1 - 60) = 4.58, so the score is 5. 6 months gives steps = 8.24, so the score is 9.
 
 **Example 3: head to head with one criterion.** Three patients score 8, 5 and 2.
 
-| | vs 8 | vs 5 | vs 2 | Total |
-|---|---|---|---|---|
-| 8 | - | +3 | +6 | **+9** |
-| 5 | -3 | - | +3 | **0** |
-| 2 | -6 | -3 | - | **-9** |
+|     | vs 8 | vs 5 | vs 2 | Total  |
+| --- | ---- | ---- | ---- | ------ |
+| 8   | -    | +3   | +6   | **+9** |
+| 5   | -3   | -    | +3   | **0**  |
+| 2   | -6   | -3   | -    | **-9** |
 
 The totals add up to 0, because every point one patient gains is a point another patient loses.
 
 **Example 4: full ranking with two criteria.** Support has weight 3 and need has weight 1, so the shares are 3/4 and 1/4.
 
 | Patient | Support | Support score | Need (months) | Need score |
-|---|---|---|---|---|
-| P1 | 8 | 8 | 60 | 1 |
-| P2 | 2 | 2 | 1 | 10 |
-| P3 | 5 | 5 | 60 | 1 |
+| ------- | ------- | ------------- | ------------- | ---------- |
+| P1      | 8       | 8             | 60            | 1          |
+| P2      | 2       | 2             | 1             | 10         |
+| P3      | 5       | 5             | 60            | 1          |
 
 P1:
+
 - Support: (8-2) + (8-5) = 9, averaged over 2 opponents = 4.5
 - Need: (1-10) + (1-1) = -9, averaged = -4.5
-- Value: 4.5 * 3/4 + (-4.5) * 1/4 = **+2.25**
+- Value: 4.5 _3/4 + (-4.5)_ 1/4 = **+2.25**
 
 P2:
+
 - Support: (2-8) + (2-5) = -9, averaged = -4.5
 - Need: 9 + 9 = 18, averaged = 9
-- Value: -4.5 * 3/4 + 9 * 1/4 = **-1.125**
+- Value: -4.5 _3/4 + 9_ 1/4 = **-1.125**
 
 P3:
+
 - Support: (5-8) + (5-2) = 0
 - Need: 0 + (1-10) = -9, averaged = -4.5
-- Value: 0 + (-4.5) * 1/4 = **-1.125**
+- Value: 0 + (-4.5) \* 1/4 = **-1.125**
 
 The ranking is P1, then P2 and P3 tied. All three were listed on the same day, so the tie goes to the lower id: **P1, P2, P3**.
 
@@ -193,16 +200,16 @@ The ranking is P1, then P2 and P3 tied. All three were listed on the same day, s
 
 We wrote a short verification script that imports the real backend code (`ranking.py`) and runs it on the examples above, plus some extra checks:
 
-| Check | Result |
-|---|---|
-| Normalize matches Examples 1 and 2 | PASS |
-| Support 0-10 maps to itself | PASS |
-| Head to head gives +9, 0, -9 and adds to 0 (Example 3) | PASS |
-| Values +2.25, -1.125, -1.125 and order P1, P2, P3 (Example 4) | PASS |
-| Blood type filter for all 4 donor types (Example 5) | PASS |
-| Same order as a plain weighted sum in 50 random cases (5 to 80 patients, random weights) | PASS |
-| Adding a patient doesn't change the order of the others | PASS |
-| **Total** | **13 of 13** |
+| Check                                                                                    | Result       |
+| ---------------------------------------------------------------------------------------- | ------------ |
+| Normalize matches Examples 1 and 2                                                       | PASS         |
+| Support 0-10 maps to itself                                                              | PASS         |
+| Head to head gives +9, 0, -9 and adds to 0 (Example 3)                                   | PASS         |
+| Values +2.25, -1.125, -1.125 and order P1, P2, P3 (Example 4)                            | PASS         |
+| Blood type filter for all 4 donor types (Example 5)                                      | PASS         |
+| Same order as a plain weighted sum in 50 random cases (5 to 80 patients, random weights) | PASS         |
+| Adding a patient doesn't change the order of the others                                  | PASS         |
+| **Total**                                                                                | **13 of 13** |
 
 **Verification found a real bug.** The first run passed only 49 of the 50 random cases. In the failing case, two patients had exactly the same weighted sum, so they should have tied, with the tie going to the patient listed earlier. Both values were really 0.0234375, but float rounding made them come out as 0.023438 and 0.023437, so the wrong patient ranked first. We fixed it by sorting on an exact fraction instead of a rounded decimal, and all 50 cases now pass.
 
@@ -215,36 +222,36 @@ We also tested the app as a whole: we started the backend and frontend, picked a
 **Running time.** All patients need a kidney and all can receive it, using the default weights and 5 criteria:
 
 | Patients | Pairs compared | Seconds | Time vs. previous row |
-|---|---|---|---|
-| 100 | 4,950 | 0.005 | - |
-| 250 | 31,125 | 0.028 | 5.2x |
-| 500 | 124,750 | 0.093 | 3.3x |
-| 1,000 | 499,500 | 0.335 | 3.6x |
-| 2,000 | 1,999,000 | 1.269 | 3.8x |
+| -------- | -------------- | ------- | --------------------- |
+| 100      | 4,950          | 0.005   | -                     |
+| 250      | 31,125         | 0.028   | 5.2x                  |
+| 500      | 124,750        | 0.093   | 3.3x                  |
+| 1,000    | 499,500        | 0.335   | 3.6x                  |
+| 2,000    | 1,999,000      | 1.269   | 3.8x                  |
 
 Doubling the patients takes about 4x as long, which is what O(n^2) predicts.
 
 **Ranking 60 fake patients for a kidney from an O donor** (default weights: need 10, support 8, life expectancy 6, waitlist 5, BMI 3). 16 of the 60 patients need a kidney, and all 16 can take an O kidney.
 
 | Rank | Patient | Value | Need (months) | Support | Life exp. (years) | Days waiting |
-|---|---|---|---|---|---|---|
-| 1 | 55 | +2.86 | 4 | 0 | 45 | 1892 |
-| 2 | 48 | +1.73 | 1 | 5 | 11 | 681 |
-| 3 | 9 | +1.13 | 54 | 7 | 27 | 1429 |
-| 4 | 50 | +1.06 | 56 | 9 | 39 | 1427 |
-| 5 | 24 | +0.96 | 1 | 4 | 1 | 110 |
+| ---- | ------- | ----- | ------------- | ------- | ----------------- | ------------ |
+| 1    | 55      | +2.86 | 4             | 0       | 45                | 1892         |
+| 2    | 48      | +1.73 | 1             | 5       | 11                | 681          |
+| 3    | 9       | +1.13 | 54            | 7       | 27                | 1429         |
+| 4    | 50      | +1.06 | 56            | 9       | 39                | 1427         |
+| 5    | 24      | +0.96 | 1             | 4       | 1                 | 110          |
 
 Values range from -2.20 to +2.86 and add up to 0.
 
 **Same patients, only need counted (weight on need only):**
 
 | Rank | Patient | Need (months) | Rank with default weights |
-|---|---|---|---|
-| 1 | 48 | 1 | 2 |
-| 2 | 24 | 1 | 5 |
-| 3 | 55 | 4 | 1 |
-| 4 | 17 | 20 | 11 |
-| 5 | 15 | 22 | 6 |
+| ---- | ------- | ------------- | ------------------------- |
+| 1    | 48      | 1             | 2                         |
+| 2    | 24      | 1             | 5                         |
+| 3    | 55      | 4             | 1                         |
+| 4    | 17      | 20            | 11                        |
+| 5    | 15      | 22            | 6                         |
 
 Changing the weights clearly changes who comes first, which shows the admin settings work as intended.
 
@@ -301,7 +308,7 @@ In step 4 the grid becomes blue in the top right and red in the bottom left. Pat
 
 **Course learning applied:**
 
-- **Complexity analysis.** We worked out O(n^2 * c) for head to head and confirmed it by timing: doubling n gives about 4x the time.
+- **Complexity analysis.** We worked out O(n^2 \* c) for head to head and confirmed it by timing: doubling n gives about 4x the time.
 - **Algorithm design.** We used the antisymmetry of comparisons (A vs B = -(B vs A)) to look at each pair once, halving the work.
 - **Problem reduction.** We showed head to head reduces to sorting by a weighted sum, which explains why the orders always match and points to an O(n log n) alternative.
 - **Sorting and stable tie-breaking.** A clear tie-break order makes the output deterministic.
