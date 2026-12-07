@@ -314,3 +314,6 @@ In step 4 the grid becomes blue in the top right and red in the bottom left. Pat
 - **Sorting and stable tie-breaking.** A clear tie-break order makes the output deterministic.
 - **Verification.** Hand-worked toy examples, then the same examples run through the real code, then random tests against a simpler reference. The random tests caught the floating-point bug.
 - **Algorithm visualization.** Like the algorithm visualizers from class, the Doctor tab animates each step so users can see the algorithm at work.
+
+## 8. AI Disclosure
+- No AI was used for this assignment.
