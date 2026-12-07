@@ -1,8 +1,15 @@
 import axios from "axios";
 import type { RankedPatient, Organ, BloodType } from "./types";
 import { titleCase } from "./util";
+import { showAlgorithm } from "./visualize";
 
 const BACKEND_URL: string = "http://localhost:8000";
+
+// whether to animate the algorithm above the ranked table
+let showVisual = false;
+
+// only the newest request gets to draw the table
+let latestRequest = 0;
 
 // add patient info to the newPatientContainer div
 const form = document.getElementById("form");
@@ -76,13 +83,41 @@ if (form) {
     }
 
     form.appendChild(radioButtonContainer);
+
+    // checkbox to watch the algorithm rank patients with the choices above
+    const visualizeContainer = document.createElement("div");
+    visualizeContainer.classList.add("radioButtonContainer", "row");
+    visualizeContainer.style.justifyContent = "flex-start";
+
+    const visualizeInput = document.createElement("input");
+    visualizeInput.type = "checkbox";
+    visualizeInput.id = "visualizeInput";
+
+    const visualizeLabel = document.createElement("label");
+    visualizeLabel.htmlFor = "visualizeInput";
+    visualizeLabel.textContent = "Visualize the algorithm";
+
+    visualizeContainer.appendChild(visualizeInput);
+    visualizeContainer.appendChild(visualizeLabel);
+    form.appendChild(visualizeContainer);
+
+    visualizeInput.addEventListener("change", () => {
+        showVisual = visualizeInput.checked;
+        if (currentOrgan && currentBloodType) {
+            updatePotentialPatients(currentOrgan, currentBloodType);
+        }
+    });
 }
 
 function updatePotentialPatients(organ: Organ = "heart", bloodType: BloodType = "A") {
     const potentialPatientsContainer = document.getElementById("potentialPatientsContainer");
     if (potentialPatientsContainer) {
         potentialPatientsContainer.innerHTML = ""; // clear previous content
+        const request = ++latestRequest;
         potentialPatientsContainer.appendChild(document.createElement("h2")).textContent = "Ranked Patients";
+        if (showVisual) {
+            showAlgorithm(potentialPatientsContainer.appendChild(document.createElement("div")), organ, bloodType);
+        }
         axios.get<RankedPatient[]>(`${BACKEND_URL}/rankings`, {
             params: {
                 organ: organ,
@@ -90,6 +125,7 @@ function updatePotentialPatients(organ: Organ = "heart", bloodType: BloodType = 
                 limit: 10
             }
         }).then(response => {
+            if (request !== latestRequest) return;
             const table = document.createElement("table");
             const headerRow = document.createElement("tr");
             headerRow.appendChild(document.createElement("th")).textContent = "rank";

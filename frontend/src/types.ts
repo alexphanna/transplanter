@@ -23,11 +23,20 @@ export type Patient = {
   weight_kg: number;
 };
 
+export type BreakdownItem = {
+  metric: string;
+  name: string;
+  raw_value: number;
+  normalized: number;
+  avg_difference: number;
+  contribution: number;
+};
+
 export type RankedPatient = {
     rank: number;
     transplant_value: number;
     patient: Patient;
-    breakdown: [number, number, number];
+    breakdown: BreakdownItem[];
 };
 
 export type Organ = "heart" | "liver" | "kidney" | "lung" | "pancreas" | "intestine";
