@@ -1,0 +1,152 @@
+/* algorithm visual on the doctor page, matches the panels in style.css */
+.algorithm {
+    margin-bottom: 20px;
+    padding: 10px;
+    background-color: #f2f2f2;
+    border-radius: 10px;
+    color: #202020;
+    overflow-x: auto;
+}
+.algorithmCaption {
+    max-width: 700px;
+    min-height: 80px;
+}
+.algorithmCaption h3 {
+    margin-bottom: 6px;
+}
+.algorithmButton {
+    margin: 10px 0px;
+    padding: 6px 14px;
+    background-color: #ff8080;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+.algorithmButton:hover, .algorithmButton.active {
+    color: white;
+}
+.algorithmButton.active {
+    background-color: #ff4040;
+}
+.algorithmSteps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+.algorithmSteps .algorithmButton {
+    margin: 0px;
+}
+.algorithmFigure {
+    position: relative;
+    margin-top: 10px;
+}
+.algorithmFigure > *, .patientRow > * {
+    position: absolute;
+}
+.patientRow {
+    left: 0px;
+    width: 100%;
+    transition: top 0.8s ease;
+}
+.patientName {
+    left: 0px;
+    width: 100px;
+    font-size: 13px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.patientName.current {
+    font-weight: bold;
+}
+.patientRank, .valueText, .valueHead {
+    font-size: 12px;
+    color: #606060;
+}
+.patientRank {
+    left: 100px;
+    width: 22px;
+    text-align: right;
+}
+.columnHead {
+    top: 0px;
+    height: 64px;
+    font-size: 11px;
+    color: #606060;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    white-space: nowrap;
+    transition: left 0.8s ease;
+}
+.valueHead {
+    top: 48px;
+}
+.scoreCell {
+    top: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    border-radius: 3px;
+}
+.pairCell {
+    top: 1px;
+    border-radius: 3px;
+    transition: left 0.8s ease, background-color 0.25s;
+}
+.pairCell.pending {
+    box-shadow: inset 0 0 0 1px #d6d6d6;
+}
+.pairCell.current {
+    box-shadow: 0 0 0 2px #202020;
+}
+.valueBar {
+    border-radius: 3px;
+}
+.zeroLine {
+    top: 70px;
+    width: 1px;
+    background-color: #b0b0b0;
+}
+.part {
+    transition: opacity 0.4s;
+}
+/* parts fade in as the steps go */
+.algorithmFigure[data-step="1"] .step2, .algorithmFigure[data-step="1"] .step3, .algorithmFigure[data-step="1"] .step4,
+.algorithmFigure[data-step="2"] .step3, .algorithmFigure[data-step="2"] .step4,
+.algorithmFigure[data-step="3"] .step4 {
+    opacity: 0;
+}
+.algorithmLegend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+    font-size: 12px;
+    color: #606060;
+}
+.ramp {
+    width: 120px;
+    height: 10px;
+    border-radius: 3px;
+}
+.scoreRamp {
+    background: linear-gradient(90deg, #eef5fe, #0e3d7e);
+}
+.differenceRamp {
+    background: linear-gradient(90deg, #c53a3b, #e6e6e6, #1757ac);
+}
+.legendGap {
+    width: 20px;
+}
+input[type="checkbox"] {
+    accent-color: #ff4040;
+    margin: 0px 10px;
+}
+@media (prefers-reduced-motion: reduce) {
+    .patientRow, .columnHead, .pairCell, .part {
+        transition: none;
+    }
+}
