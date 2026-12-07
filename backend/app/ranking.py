@@ -1,3 +1,5 @@
+from fractions import Fraction
+
 from .metrics import get_value
 from .models import BreakdownItem, RankedPatient
 
@@ -66,6 +68,9 @@ def rank_patients(patients, criteria, organ, donor_blood_type, today):
 
     results = []
     for i, patient in enumerate(matches):
+        # exact version of the transplant value for sorting, since float error can split real ties
+        # ex: two values of exactly 0.0234375 rounded to 0.023438 and 0.023437
+        exact_value = sum(Fraction(criterion.weight) * totals[i][c] for c, criterion in enumerate(criteria))
         transplant_value = 0
         breakdown = []
         for c, criterion in enumerate(criteria):
@@ -81,12 +86,11 @@ def rank_patients(patients, criteria, organ, donor_blood_type, today):
                 avg_difference=round(avg_difference, 4),
                 contribution=round(contribution, 4),
             ))
-        # rounding so tiny float errors don't break real ties
-        results.append((round(transplant_value, 6), patient, breakdown))
+        results.append((exact_value, round(transplant_value, 6), patient, breakdown))
 
     # highest value first, ties go to whoever was listed first
-    results.sort(key=lambda r: (-r[0], r[1].listed_date, r[1].id))
+    results.sort(key=lambda r: (-r[0], r[2].listed_date, r[2].id))
     return [
         RankedPatient(rank=rank, transplant_value=value, patient=patient, breakdown=breakdown)
-        for rank, (value, patient, breakdown) in enumerate(results, start=1)
+        for rank, (_, value, patient, breakdown) in enumerate(results, start=1)
     ]
